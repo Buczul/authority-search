@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}PageRank korpusu{% endblock %}
+{% block content %}
+<h2>PageRank wszystkich dokumentów</h2>
+<p class="muted">Metoda potęgowa, zbieżność po {{ iterations }} iteracjach. Wersja bez teleportacji (dodana w etapie 4).</p>
+{% set maxpr = rows[0][1] %}
+<table>
+  <tr><th>#</th><th>Dokument</th><th class="num">linki przych.</th><th class="num">PageRank</th><th></th></tr>
+  {% for doc, pr, nin in rows %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td><a href="/doc/{{ doc.id }}">{{ doc.title }}</a></td>
+    <td class="num">{{ nin }}</td>
+    <td class="num">{{ "%.4f"|format(pr) }}</td>
+    <td><span class="bar" style="width: {{ (pr / maxpr * 200)|round|int }}px"></span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

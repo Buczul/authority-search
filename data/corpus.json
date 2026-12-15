@@ -1,0 +1,199 @@
+[
+  {
+    "id": "d01",
+    "title": "Python – wprowadzenie",
+    "text": "Python to wysokopoziomowy język programowania ogólnego przeznaczenia. Python słynie z czytelnej składni opartej na wcięciach. W Python pisze się skrypty, aplikacje webowe, analizy danych i uczenie maszynowe. Interpreter Python jest dostępny na wszystkie systemy operacyjne. Python posiada ogromny ekosystem bibliotek instalowanych menedżerem pip.",
+    "links": [
+      "d02",
+      "d05",
+      "d04"
+    ]
+  },
+  {
+    "id": "d02",
+    "title": "Biblioteka NumPy",
+    "text": "NumPy to podstawowa biblioteka do obliczeń numerycznych w języku Python. Udostępnia wielowymiarowe tablice ndarray, operacje wektorowe, algebrę liniową i generatory liczb losowych. Operacje na tablicach NumPy są wielokrotnie szybsze niż pętle w czystym Python.",
+    "links": [
+      "d01",
+      "d03",
+      "d12"
+    ]
+  },
+  {
+    "id": "d03",
+    "title": "Algebra liniowa w praktyce",
+    "text": "Algebra liniowa opisuje wektory, macierze i przekształcenia liniowe. Mnożenie macierzy przez wektor jest podstawą grafiki komputerowej, uczenia maszynowego i algorytmów rankingowych. Wektor własny macierzy przejść wyznacza rozkład stacjonarny łańcucha Markowa.",
+    "links": [
+      "d02",
+      "d10",
+      "d12"
+    ]
+  },
+  {
+    "id": "d04",
+    "title": "Flask – mikroframework webowy",
+    "text": "Flask to lekki framework do tworzenia aplikacji webowych w języku Python. Flask obsługuje routing adresów URL, szablony Jinja2 i żądania HTTP. Aplikację Flask uruchamia się kilkoma liniami kodu, a rozszerzenia dodają bazy danych i logowanie.",
+    "links": [
+      "d01",
+      "d06",
+      "d18"
+    ]
+  },
+  {
+    "id": "d05",
+    "title": "Historia języka Python",
+    "text": "Język Python stworzył Guido van Rossum, pierwsza wersja ukazała się w 1991 roku. Nazwa Python pochodzi od grupy komediowej Monty Python. Wersja Python 3 z 2008 roku zerwała kompatybilność wsteczną z Python 2.",
+    "links": [
+      "d01",
+      "d12"
+    ]
+  },
+  {
+    "id": "d06",
+    "title": "Protokół HTTP",
+    "text": "HTTP to protokół komunikacji między przeglądarką a serwerem WWW. Klient wysyła żądanie GET lub POST, a serwer odpowiada kodem statusu i treścią. Strony internetowe łączą się ze sobą hiperłączami, tworząc graf sieci WWW.",
+    "links": [
+      "d07",
+      "d12"
+    ]
+  },
+  {
+    "id": "d07",
+    "title": "Jak działa wyszukiwarka internetowa",
+    "text": "Wyszukiwarka internetowa składa się z robota indeksującego, indeksu odwróconego i modułu rankingu. Robot pobiera strony i podąża za linkami. Indeks odwrócony przypisuje każdemu słowu listę dokumentów. Ranking łączy dopasowanie treści do zapytania, np. BM25, z autorytetem strony, np. PageRank.",
+    "links": [
+      "d08",
+      "d09",
+      "d11",
+      "d12"
+    ]
+  },
+  {
+    "id": "d08",
+    "title": "Algorytm BM25",
+    "text": "BM25 to funkcja rankingowa oceniająca dopasowanie dokumentu do zapytania. BM25 uwzględnia częstość słowa w dokumencie, odwrotną częstość dokumentową IDF oraz normalizację długości dokumentu. Parametr k1 ogranicza wpływ powtórzeń słowa, a parametr b steruje karą za długość.",
+    "links": [
+      "d07",
+      "d11",
+      "d12"
+    ]
+  },
+  {
+    "id": "d09",
+    "title": "PageRank – ranking stron",
+    "text": "PageRank ocenia autorytet strony na podstawie grafu linków. Strona jest ważna, jeśli linkują do niej inne ważne strony. PageRank to rozkład stacjonarny losowego spaceru po grafie, liczony metodą potęgową. Algorytm opracowali Larry Page i Sergey Brin w Google.",
+    "links": [
+      "d07",
+      "d10",
+      "d12"
+    ]
+  },
+  {
+    "id": "d10",
+    "title": "Łańcuchy Markowa",
+    "text": "Łańcuch Markowa to proces losowy, w którym następny stan zależy tylko od bieżącego. Macierz przejść zawiera prawdopodobieństwa przejść między stanami. Łańcuch nieprzywiedlny i nieokresowy ma jednoznaczny rozkład stacjonarny.",
+    "links": [
+      "d09",
+      "d03",
+      "d12"
+    ]
+  },
+  {
+    "id": "d11",
+    "title": "TF-IDF",
+    "text": "TF-IDF to klasyczna miara ważności słowa w dokumencie. TF to częstość słowa w dokumencie, IDF to logarytm odwrotnej częstości dokumentowej. BM25 jest ulepszeniem TF-IDF z nasyceniem częstości i normalizacją długości.",
+    "links": [
+      "d08",
+      "d12"
+    ]
+  },
+  {
+    "id": "d12",
+    "title": "Portal Programisty",
+    "text": "Witamy na portalu. Zobacz nasze działy: python, kursy, blog.",
+    "links": [
+      "d01",
+      "d07",
+      "d13",
+      "d14"
+    ]
+  },
+  {
+    "id": "d13",
+    "title": "Kurs Python dla początkujących",
+    "text": "Kurs Python krok po kroku. Lekcja pierwsza: instalacja Python i uruchomienie interpretera. Lekcja druga: zmienne i typy danych w Python. Lekcja trzecia: pętle for i while. Lekcja czwarta: funkcje w Python. Lekcja piąta: listy, słowniki i krotki. Każda lekcja zawiera zadania do samodzielnego rozwiązania w Python.",
+    "links": [
+      "d12",
+      "d01"
+    ]
+  },
+  {
+    "id": "d14",
+    "title": "Blog o programowaniu",
+    "text": "Na blogu piszemy o programowaniu, narzędziach i dobrych praktykach. Najnowsze wpisy dotyczą testowania kodu, refaktoryzacji i pracy z systemem kontroli wersji.",
+    "links": [
+      "d12",
+      "d13",
+      "d15",
+      "d16",
+      "d17",
+      "d19"
+    ]
+  },
+  {
+    "id": "d15",
+    "title": "Pytania rekrutacyjne z Python",
+    "text": "Zebraliśmy najczęstsze pytania rekrutacyjne: czym różni się lista od krotki w Python, jak działa garbage collector, czym są dekoratory i generatory w Python.",
+    "links": [
+      "d12"
+    ]
+  },
+  {
+    "id": "d16",
+    "title": "Struktury danych",
+    "text": "Podstawowe struktury danych to tablice, listy, stosy, kolejki, drzewa i grafy. Graf składa się z wierzchołków i krawędzi, może być skierowany. Wybór struktury danych wpływa na złożoność algorytmu.",
+    "links": [
+      "d12",
+      "d01",
+      "d03"
+    ]
+  },
+  {
+    "id": "d17",
+    "title": "Java czy Python?",
+    "text": "Porównanie języków Java i Python. Java jest kompilowana do kodu bajtowego i statycznie typowana. Python jest interpretowany i dynamicznie typowany. Python wygrywa w analizie danych, Java w dużych systemach korporacyjnych.",
+    "links": [
+      "d12",
+      "d01"
+    ]
+  },
+  {
+    "id": "d18",
+    "title": "Bazy danych SQL",
+    "text": "Relacyjne bazy danych przechowują dane w tabelach. Język SQL służy do wykonywania zapytań SELECT, INSERT, UPDATE i DELETE. Indeksy przyspieszają wyszukiwanie wierszy.",
+    "links": [
+      "d12",
+      "d04"
+    ]
+  },
+  {
+    "id": "d19",
+    "title": "Git – kontrola wersji",
+    "text": "Git to rozproszony system kontroli wersji. Podstawowe polecenia to commit, branch, merge i push. Git pozwala wielu programistom pracować równolegle nad tym samym kodem.",
+    "links": [
+      "d12",
+      "d20"
+    ]
+  },
+  {
+    "id": "d20",
+    "title": "Linux dla programistów",
+    "text": "Linux to system operacyjny popularny wśród programistów i na serwerach. Terminal i powłoka bash pozwalają automatyzować pracę skryptami. Na Linux łatwo zainstalować Python, Git i bazy danych.",
+    "links": [
+      "d12",
+      "d19",
+      "d06",
+      "d01"
+    ]
+  }
+]

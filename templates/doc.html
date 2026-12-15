@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block content %}
+<h2>{{ doc.title }} <span class="muted">({{ doc.id }})</span></h2>
+<p>{{ doc.text }}</p>
+<p><b>PageRank:</b> {{ "%.4f"|format(pr) }}</p>
+<div style="display:flex; gap:40px; flex-wrap:wrap">
+  <div>
+    <h3>Linkują tutaj ({{ inlinks|length }})</h3>
+    <ul>{% for d in inlinks %}<li><a href="/doc/{{ d.id }}">{{ d.title }}</a></li>{% endfor %}</ul>
+  </div>
+  <div>
+    <h3>Linki wychodzące ({{ outlinks|length }})</h3>
+    <ul>{% for d in outlinks %}<li><a href="/doc/{{ d.id }}">{{ d.title }}</a></li>{% endfor %}</ul>
+  </div>
+</div>
+<p><a href="javascript:history.back()">← wróć</a></p>
+{% endblock %}
