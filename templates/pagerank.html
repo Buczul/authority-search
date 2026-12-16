@@ -2,7 +2,15 @@
 {% block title %}PageRank korpusu{% endblock %}
 {% block content %}
 <h2>PageRank wszystkich dokumentów</h2>
-<p class="muted">Metoda potęgowa, zbieżność po {{ iterations }} iteracjach. Wersja bez teleportacji (dodana w etapie 4).</p>
+<form method="get" class="muted">
+  Czynnik tłumienia d:
+  {% for v in [1.0, 0.95, 0.85, 0.7, 0.5] %}
+    <a href="/pagerank?d={{ v }}"{% if (v - d)|abs < 0.001 %} style="font-weight:700"{% endif %}>{{ v }}</a>
+  {% endfor %}
+</form>
+<p class="muted">Metoda potęgowa, d = {{ "%.2f"|format(d) }}:
+  {% if converged %}zbieżność po {{ iterations }} iteracjach.{% else %}<span class="warn">brak zbieżności po {{ iterations }} iteracjach.</span>{% endif %}
+  {% if d >= 0.999 %}Wariant bez teleportacji.{% endif %}</p>
 {% set maxpr = rows[0][1] %}
 <table>
   <tr><th>#</th><th>Dokument</th><th class="num">linki przych.</th><th class="num">PageRank</th><th></th></tr>

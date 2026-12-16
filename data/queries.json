@@ -1,0 +1,17 @@
+[
+  {"query": "python", "relevant": ["d01", "d05", "d13", "d15", "d17"]},
+  {"query": "kurs python", "relevant": ["d13", "d01"]},
+  {"query": "historia python", "relevant": ["d05"]},
+  {"query": "numpy tablice", "relevant": ["d02"]},
+  {"query": "macierze wektory", "relevant": ["d03"]},
+  {"query": "flask framework", "relevant": ["d04"]},
+  {"query": "protokół http serwer", "relevant": ["d06"]},
+  {"query": "wyszukiwarka indeks odwrócony", "relevant": ["d07"]},
+  {"query": "bm25 ranking", "relevant": ["d08", "d07", "d11"]},
+  {"query": "pagerank graf linków", "relevant": ["d09", "d07"]},
+  {"query": "łańcuch markowa rozkład stacjonarny", "relevant": ["d10", "d09", "d03"]},
+  {"query": "tf idf", "relevant": ["d11", "d08"]},
+  {"query": "pytania rekrutacyjne", "relevant": ["d15"]},
+  {"query": "bazy danych sql", "relevant": ["d18"]},
+  {"query": "git kontrola wersji", "relevant": ["d19"]}
+]

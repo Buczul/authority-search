@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ablacja{% endblock %}
+{% block content %}
+<h2>Ablacja: sam BM25 / sam PageRank / oba razem</h2>
+<p class="muted">{{ res.per_query|length }} zapytań z ręcznie oznaczonymi dokumentami relewantnymi
+  (<code>data/queries.json</code>). PageRank z d = {{ "%.2f"|format(d) }}
+  (<a href="/ablacja?d=1.0">d = 1</a> · <a href="/ablacja?d=0.85">d = 0.85</a>).
+  „Sam PageRank” sortuje według autorytetu dokumenty zawierające choć jedno słowo zapytania.</p>
+
+<h3>Średnie</h3>
+<table>
+  <tr><th>Wariant</th>{% for m in metrics %}<th class="num">{{ m }}</th>{% endfor %}</tr>
+  {% for v in variants %}
+  <tr>
+    <td>{{ v }}</td>
+    {% for m in metrics %}
+      <td class="num {{ 'best' if res.mean[v][m] == best[m] }}">{{ "%.3f"|format(res.mean[v][m]) }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Wyniki dla poszczególnych zapytań (nDCG@10)</h3>
+<table>
+  <tr><th>Zapytanie</th><th>Relewantne</th>{% for v in variants %}<th class="num">{{ v }}</th>{% endfor %}</tr>
+  {% for row in res.per_query %}
+  <tr>
+    <td><a href="/?q={{ row.query }}">{{ row.query }}</a></td>
+    <td class="muted">{{ row.relevant|join(', ') }}</td>
+    {% for v in variants %}
+      {% set s = row.variants[v]['nDCG@10'] %}
+      <td class="num {{ 'bad' if s < 0.7 }}" title="top-5: {{ row.variants[v].top|join(', ') }}">{{ "%.2f"|format(s) }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">Najedź na wynik, aby zobaczyć top-5. Pełne dane: <code>python -m search.evaluation</code> → <code>results/ablacja.csv</code>.</p>
+{% endblock %}

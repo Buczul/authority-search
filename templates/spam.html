@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Test spamu{% endblock %}
+{% block content %}
+<h2>Test odporności na spamowe linki</h2>
+<p>Do korpusu dodajemy stronę „Super oferta!!!” (jedno zdanie ze słowem „python”). Spamer zdobywa
+  <b>1 link</b> z bloga (komentarz) i buduje <b>farmę N stron</b>: każda linkuje do strony spamowej i do
+  następnej strony farmy, a strona spamowa linkuje z powrotem do całej farmy.</p>
+<p class="muted">Pozycja strony spamowej dla zapytania „{{ query }}” w rankingu BM25 × PageRank (α = 0.5).
+  Udział farmy to łączny PageRank strony spamowej i wszystkich stron farmy.</p>
+
+<table>
+  <tr>
+    <th>N stron farmy</th>
+    {% for v in variants %}<th class="num">{{ v }}</th>{% endfor %}
+  </tr>
+  {% for n, cols in table.items() %}
+  <tr>
+    <td>{{ n }}</td>
+    {% for v in variants %}
+      {% set r = cols[v] %}
+      <td class="num {{ 'bad' if r.spam_rank <= 3 }}">
+        poz. <b>{{ r.spam_rank }}</b><br>
+        <span class="muted">PR {{ "%.3f"|format(r.spam_pr) }} · farma {{ "%.0f"|format(r.farm_share * 100) }}%</span>
+        {% if not r.converged %}<br><span class="warn">brak zbieżności</span>{% endif %}
+      </td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Wnioski</h3>
+<ul>
+  <li><b>Bez teleportacji</b> farma tworzy „pułapkę” (rank sink): z cyklu spam ↔ farma nie ma wyjścia,
+    więc po wielu krokach prawie cały PageRank trafia do spamu. Wystarczy N = 5.</li>
+  <li><b>Teleportacja</b> zapewnia zbieżność i ogranicza pułapkę, ale każda strona farmy dostaje (1 − d)/n
+    z losowych skoków i oddaje to stronie spamowej. Im większa farma, tym większy zysk spamera.</li>
+  <li><b>TrustRank</b> (skoki tylko do stron z oryginalnego korpusu) odcina farmę od darmowego PageRanku.
+    Spam zachowuje tylko to, co przychodzi przez jeden link z bloga, niezależnie od N.</li>
+</ul>
+<p class="muted">Dane: <code>python -m search.spam</code> → <code>results/spam.csv</code>.</p>
+{% endblock %}

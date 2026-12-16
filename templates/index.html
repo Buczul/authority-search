@@ -1,37 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="get" action="/">
+<form class="search" id="form" method="get" action="/">
   <input type="text" name="q" value="{{ query }}" placeholder="Wpisz zapytanie, np. python" autofocus>
+  <input type="hidden" name="alpha" value="{{ alpha }}">
+  <input type="hidden" name="d" value="{{ d }}">
   <button type="submit">Szukaj</button>
 </form>
-<p class="muted hint">
-  <a href="/?q=python">python</a>
-  <a href="/?q=python kurs">python kurs</a>
-  <a href="/?q=ranking stron">ranking stron</a>
-  <a href="/?q=graf">graf</a>
-</p>
-<p class="muted">Ranking końcowy = <b>BM25 × PageRank</b>. Kolumna „poz. BM25” pokazuje, gdzie dokument byłby przy samej treści.</p>
 
-{% if query %}
-  {% if results %}
-  <table>
-    <tr><th>#</th><th>Dokument</th><th>poz. BM25</th><th class="num">BM25</th><th class="num">PageRank</th><th class="num">Wynik</th></tr>
-    {% for r in results %}
-    {% set shift = r.bm25_rank - loop.index %}
-    <tr>
-      <td>{{ loop.index }}</td>
-      <td><a href="/doc/{{ r.doc.id }}">{{ r.doc.title }}</a><br><span class="muted">{{ r.doc.text[:90] }}…</span></td>
-      <td>{{ r.bm25_rank }}
-        {% if shift > 0 %}<span class="up">▲{{ shift }}</span>{% elif shift < 0 %}<span class="down">▼{{ -shift }}</span>{% endif %}
-      </td>
-      <td class="num">{{ "%.3f"|format(r.bm25) }}</td>
-      <td class="num">{{ "%.4f"|format(r.pagerank) }}</td>
-      <td class="num"><b>{{ "%.4f"|format(r.score) }}</b></td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% else %}
-  <p>Brak dokumentów pasujących do „{{ query }}”.</p>
-  {% endif %}
-{% endif %}
+<div class="sliders">
+  <label>
+    <span>Waga treści α = <b id="alphaVal">{{ "%.2f"|format(alpha) }}</b>
+      <span class="muted">(0 = sam PageRank, 1 = sam BM25)</span></span>
+    <input type="range" id="alpha" min="0" max="1" step="0.05" value="{{ alpha }}">
+  </label>
+  <label>
+    <span>Teleportacja d = <b id="dVal">{{ "%.2f"|format(d) }}</b>
+      <span class="muted">(1 = bez losowych skoków)</span></span>
+    <input type="range" id="d" min="0.5" max="1" step="0.01" value="{{ d }}">
+  </label>
+</div>
+
+<p class="muted">Wynik = <b>BM25<sup>α</sup> · PageRank<sup>1−α</sup></b>. Przy α = 0.5 ranking jest identyczny
+  z iloczynem BM25 × PageRank. Kolumna „poz. BM25” pokazuje pozycję przy samej treści.</p>
+
+<div id="results">{% include "_results.html" %}</div>
+
+<script>
+  const form = document.getElementById('form');
+  const box = document.getElementById('results');
+  let timer;
+  function refresh() {
+    const params = new URLSearchParams(new FormData(form));
+    history.replaceState(null, '', '/?' + params);
+    if (!params.get('q')) return;
+    fetch('/partial/results?' + params).then(r => r.text()).then(html => { box.innerHTML = html; });
+  }
+  for (const id of ['alpha', 'd']) {
+    const slider = document.getElementById(id);
+    slider.addEventListener('input', () => {
+      form.elements[id].value = slider.value;
+      document.getElementById(id + 'Val').textContent = Number(slider.value).toFixed(2);
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 80);
+    });
+  }
+</script>
 {% endblock %}

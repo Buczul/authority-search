@@ -1,0 +1,23 @@
+{% if query %}
+  {% if not converged %}<p class="warn">Uwaga: PageRank nie osiągnął zbieżności dla d = {{ "%.2f"|format(d) }}.</p>{% endif %}
+  {% if results %}
+  <table>
+    <tr><th>#</th><th>Dokument</th><th>poz. BM25</th><th class="num">BM25</th><th class="num">PageRank</th><th class="num">Wynik</th></tr>
+    {% for r in results %}
+    {% set shift = r.bm25_rank - loop.index %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="/doc/{{ r.doc.id }}">{{ r.doc.title }}</a><br><span class="muted">{{ r.doc.text[:90] }}…</span></td>
+      <td>{{ r.bm25_rank }}
+        {% if shift > 0 %}<span class="up">▲{{ shift }}</span>{% elif shift < 0 %}<span class="down">▼{{ -shift }}</span>{% endif %}
+      </td>
+      <td class="num">{{ "%.3f"|format(r.bm25) }}</td>
+      <td class="num">{{ "%.4f"|format(r.pagerank) }}</td>
+      <td class="num"><b>{{ "%.4f"|format(r.score) }}</b></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Brak dokumentów pasujących do „{{ query }}”.</p>
+  {% endif %}
+{% endif %}

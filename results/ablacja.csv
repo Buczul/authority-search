@@ -1,0 +1,49 @@
+zapytanie;wariant;P@5;MRR;nDCG@10
+python;Sam BM25;1.0000;1.0000;1.0000
+python;Sam PageRank;0.4000;0.5000;0.6900
+python;BM25 × PageRank;0.6000;0.5000;0.7497
+kurs python;Sam BM25;0.4000;1.0000;0.9197
+kurs python;Sam PageRank;0.4000;0.5000;0.6509
+kurs python;BM25 × PageRank;0.4000;1.0000;0.9197
+historia python;Sam BM25;0.2000;1.0000;1.0000
+historia python;Sam PageRank;0.0000;0.1667;0.3562
+historia python;BM25 × PageRank;0.2000;0.3333;0.5000
+numpy tablice;Sam BM25;0.2000;1.0000;1.0000
+numpy tablice;Sam PageRank;0.2000;1.0000;1.0000
+numpy tablice;BM25 × PageRank;0.2000;1.0000;1.0000
+macierze wektory;Sam BM25;0.2000;1.0000;1.0000
+macierze wektory;Sam PageRank;0.2000;1.0000;1.0000
+macierze wektory;BM25 × PageRank;0.2000;1.0000;1.0000
+flask framework;Sam BM25;0.2000;1.0000;1.0000
+flask framework;Sam PageRank;0.2000;1.0000;1.0000
+flask framework;BM25 × PageRank;0.2000;1.0000;1.0000
+protokół http serwer;Sam BM25;0.2000;1.0000;1.0000
+protokół http serwer;Sam PageRank;0.2000;0.5000;0.6309
+protokół http serwer;BM25 × PageRank;0.2000;1.0000;1.0000
+wyszukiwarka indeks odwrócony;Sam BM25;0.2000;1.0000;1.0000
+wyszukiwarka indeks odwrócony;Sam PageRank;0.2000;1.0000;1.0000
+wyszukiwarka indeks odwrócony;BM25 × PageRank;0.2000;1.0000;1.0000
+bm25 ranking;Sam BM25;0.6000;1.0000;0.9675
+bm25 ranking;Sam PageRank;0.6000;1.0000;1.0000
+bm25 ranking;BM25 × PageRank;0.6000;1.0000;1.0000
+pagerank graf linków;Sam BM25;0.4000;1.0000;0.8772
+pagerank graf linków;Sam PageRank;0.4000;1.0000;1.0000
+pagerank graf linków;BM25 × PageRank;0.4000;1.0000;1.0000
+łańcuch markowa rozkład stacjonarny;Sam BM25;0.6000;1.0000;1.0000
+łańcuch markowa rozkład stacjonarny;Sam PageRank;0.6000;1.0000;1.0000
+łańcuch markowa rozkład stacjonarny;BM25 × PageRank;0.6000;1.0000;1.0000
+tf idf;Sam BM25;0.4000;1.0000;1.0000
+tf idf;Sam PageRank;0.4000;1.0000;1.0000
+tf idf;BM25 × PageRank;0.4000;1.0000;1.0000
+pytania rekrutacyjne;Sam BM25;0.2000;1.0000;1.0000
+pytania rekrutacyjne;Sam PageRank;0.2000;1.0000;1.0000
+pytania rekrutacyjne;BM25 × PageRank;0.2000;1.0000;1.0000
+bazy danych sql;Sam BM25;0.2000;1.0000;1.0000
+bazy danych sql;Sam PageRank;0.2000;0.2500;0.4307
+bazy danych sql;BM25 × PageRank;0.2000;1.0000;1.0000
+git kontrola wersji;Sam BM25;0.2000;1.0000;1.0000
+git kontrola wersji;Sam PageRank;0.2000;0.5000;0.6309
+git kontrola wersji;BM25 × PageRank;0.2000;1.0000;1.0000
+ŚREDNIA;Sam BM25;0.3467;1.0000;0.9843
+ŚREDNIA;Sam PageRank;0.2933;0.7611;0.8260
+ŚREDNIA;BM25 × PageRank;0.3200;0.9222;0.9446
